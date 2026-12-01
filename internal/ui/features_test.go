@@ -11,7 +11,7 @@ import (
 func TestCtrlZRestoresDeletedNote(t *testing.T) {
 	m := newTestModel(t, "a", "b", "c")
 	m.switchTab(1)
-	press(m, "ctrl+alt+backspace", "y")
+	press(m, "alt+w", "y")
 	if got := m.texts(); !reflect.DeepEqual(got, []string{"a", "c"}) {
 		t.Fatalf("after delete: %q", got)
 	}
@@ -30,7 +30,7 @@ func TestCtrlZRestoresDeletedNote(t *testing.T) {
 
 func TestCtrlZRestoresOnlyNote(t *testing.T) {
 	m := newTestModel(t, "only")
-	press(m, "ctrl+alt+backspace", "y", "ctrl+z")
+	press(m, "alt+w", "y", "ctrl+z")
 	if got := m.texts(); !reflect.DeepEqual(got, []string{"only"}) {
 		t.Fatalf("got %q, want the note back without the empty placeholder", got)
 	}
@@ -38,7 +38,7 @@ func TestCtrlZRestoresOnlyNote(t *testing.T) {
 
 func TestRestoreExpiresAfterAnotherKey(t *testing.T) {
 	m := newTestModel(t, "a", "b")
-	press(m, "ctrl+alt+backspace", "y", "x", "ctrl+z")
+	press(m, "alt+w", "y", "x", "ctrl+z")
 	// The x was typed into "b"; Ctrl+Z now undoes that edit instead.
 	if got := m.texts(); !reflect.DeepEqual(got, []string{"b"}) {
 		t.Fatalf("got %q", got)

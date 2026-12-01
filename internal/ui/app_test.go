@@ -41,8 +41,8 @@ func press(m *Model, keys ...string) {
 			msg = tea.KeyPressMsg{Code: 't', Mod: tea.ModCtrl}
 		case "ctrl+w":
 			msg = tea.KeyPressMsg{Code: 'w', Mod: tea.ModCtrl}
-		case "ctrl+alt+backspace":
-			msg = tea.KeyPressMsg{Code: tea.KeyBackspace, Mod: tea.ModCtrl | tea.ModAlt}
+		case "alt+w":
+			msg = tea.KeyPressMsg{Code: 'w', Mod: tea.ModAlt}
 		case "alt+left":
 			msg = tea.KeyPressMsg{Code: tea.KeyLeft, Mod: tea.ModAlt}
 		case "f2":
@@ -113,7 +113,7 @@ func TestNewTabAppendsAndCloseDeletesAfterConfirm(t *testing.T) {
 	if got := fileNotes(t, m); !reflect.DeepEqual(got, []string{"first", "second"}) {
 		t.Fatalf("after add: %q", got)
 	}
-	press(m, "ctrl+alt+backspace")
+	press(m, "alt+w")
 	if m.modal != modalConfirmDelete {
 		t.Fatal("no confirmation shown")
 	}
@@ -121,7 +121,7 @@ func TestNewTabAppendsAndCloseDeletesAfterConfirm(t *testing.T) {
 	if len(m.tabs) != 2 || m.modal != modalNone {
 		t.Fatal("esc should cancel")
 	}
-	press(m, "ctrl+alt+backspace", "enter") // Delete is focused by default
+	press(m, "alt+w", "enter") // Delete is focused by default
 	m.Flush()
 	if got := fileNotes(t, m); !reflect.DeepEqual(got, []string{"first"}) {
 		t.Fatalf("after delete: %q", got)
@@ -130,7 +130,7 @@ func TestNewTabAppendsAndCloseDeletesAfterConfirm(t *testing.T) {
 		t.Fatalf("active = %d", m.active)
 	}
 	// Deleting the last note leaves one empty note.
-	press(m, "ctrl+alt+backspace", "y")
+	press(m, "alt+w", "y")
 	m.Flush()
 	if len(m.tabs) != 1 || m.ed().Text() != "" {
 		t.Fatalf("tabs after deleting last: %d %q", len(m.tabs), m.ed().Text())
@@ -163,7 +163,7 @@ func TestCtrlWDeletesWordInFindQuery(t *testing.T) {
 
 func TestTypingInConfirmDialogDoesNotEdit(t *testing.T) {
 	m := newTestModel(t, "keep")
-	press(m, "ctrl+alt+backspace", "zz")
+	press(m, "alt+w", "zz")
 	if m.ed().Text() != "keep" || m.modal != modalConfirmDelete {
 		t.Fatalf("text %q modal %v", m.ed().Text(), m.modal)
 	}

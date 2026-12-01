@@ -64,8 +64,8 @@ Sleep 1.2s
 Type@0ms "[1;4C"
 Sleep 1.5s
 
-# Delete it (Ctrl+Alt+Backspace), then Ctrl+Z brings it back
-Type@0ms ""
+# Delete it (Alt+W), then Ctrl+Z brings it back
+Alt+w
 Sleep 1.2s
 Type "y"
 Sleep 1.5s

@@ -104,7 +104,7 @@ cool-notes --version
 | Key | Action |
 |---|---|
 | `Ctrl+T` | New note (appended to the file) |
-| `Ctrl+Alt+Backspace` | Delete note, after confirmation. `Ctrl+Z` straight after brings it back |
+| `Alt+W` | Delete note, after confirmation. `Ctrl+Z` straight after brings it back |
 | `Alt+←/→`, `Ctrl+PgUp/PgDn` | Previous / next tab |
 | `Alt+1…8`, `Alt+9` | Go to tab 1–8, or the last tab |
 | `Alt+Shift+←/→`, `Ctrl+Shift+PgUp/PgDn` | Move the tab left / right (changes the note's place in the file) |

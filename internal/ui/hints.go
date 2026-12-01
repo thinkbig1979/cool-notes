@@ -38,7 +38,7 @@ type hint struct {
 func (m *Model) hints() []hint {
 	h := []hint{
 		{"^T", "new", actNew, 0, false},
-		{"^Alt+⌫", "delete", actDelete, 1, false},
+		{"Alt+W", "delete", actDelete, 1, false},
 		{"Alt+←→", "switch", actNext, 2, false},
 		{"^F", "find", actFind, 3, false},
 	}
