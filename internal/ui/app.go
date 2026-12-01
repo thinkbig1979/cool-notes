@@ -648,7 +648,9 @@ func (m *Model) handleKey(msg tea.KeyPressMsg) tea.Cmd {
 	switch ks {
 	case "ctrl+t", "ctrl+n":
 		return m.addTab()
-	case "ctrl+w":
+	case "ctrl+alt+backspace", "ctrl+alt+h":
+		// Not Ctrl+W: many terminals send Ctrl+Backspace as ^W, which
+		// deletes the previous word in the editor.
 		m.askClose(m.active)
 	case "alt+right", "ctrl+pgdown", "ctrl+tab", "alt+l":
 		m.switchTab(m.active + 1)

@@ -104,7 +104,7 @@ cool-notes --version
 | Key | Action |
 |---|---|
 | `Ctrl+T` | New note (appended to the file) |
-| `Ctrl+W` | Delete note, after confirmation. `Ctrl+Z` straight after brings it back |
+| `Ctrl+Alt+Backspace` | Delete note, after confirmation. `Ctrl+Z` straight after brings it back |
 | `Alt+←/→`, `Ctrl+PgUp/PgDn` | Previous / next tab |
 | `Alt+1…8`, `Alt+9` | Go to tab 1–8, or the last tab |
 | `Alt+Shift+←/→`, `Ctrl+Shift+PgUp/PgDn` | Move the tab left / right (changes the note's place in the file) |
@@ -114,7 +114,7 @@ cool-notes --version
 | `Shift+arrows`, `Ctrl+A` | Select, select all |
 | `Ctrl+C` / `Ctrl+X` / `Ctrl+V` | Copy / cut / paste (copy also sets the system clipboard via OSC 52) |
 | `Ctrl+Z` / `Ctrl+Y` | Undo / redo. Straight after a replace all, `Ctrl+Z` undoes it in every note |
-| `Ctrl+←/→`, `Ctrl+Backspace` | Move / delete by word |
+| `Ctrl+←/→`, `Ctrl+Backspace` (or `Ctrl+W`) | Move / delete by word |
 | `F2` / `Shift+F2` | Next / previous theme |
 | `F1` | Help |
 | `Ctrl+Q` | Quit |

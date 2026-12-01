@@ -41,6 +41,8 @@ func press(m *Model, keys ...string) {
 			msg = tea.KeyPressMsg{Code: 't', Mod: tea.ModCtrl}
 		case "ctrl+w":
 			msg = tea.KeyPressMsg{Code: 'w', Mod: tea.ModCtrl}
+		case "ctrl+alt+backspace":
+			msg = tea.KeyPressMsg{Code: tea.KeyBackspace, Mod: tea.ModCtrl | tea.ModAlt}
 		case "alt+left":
 			msg = tea.KeyPressMsg{Code: tea.KeyLeft, Mod: tea.ModAlt}
 		case "f2":
@@ -111,7 +113,7 @@ func TestNewTabAppendsAndCloseDeletesAfterConfirm(t *testing.T) {
 	if got := fileNotes(t, m); !reflect.DeepEqual(got, []string{"first", "second"}) {
 		t.Fatalf("after add: %q", got)
 	}
-	press(m, "ctrl+w")
+	press(m, "ctrl+alt+backspace")
 	if m.modal != modalConfirmDelete {
 		t.Fatal("no confirmation shown")
 	}
@@ -119,7 +121,7 @@ func TestNewTabAppendsAndCloseDeletesAfterConfirm(t *testing.T) {
 	if len(m.tabs) != 2 || m.modal != modalNone {
 		t.Fatal("esc should cancel")
 	}
-	press(m, "ctrl+w", "enter") // Delete is focused by default
+	press(m, "ctrl+alt+backspace", "enter") // Delete is focused by default
 	m.Flush()
 	if got := fileNotes(t, m); !reflect.DeepEqual(got, []string{"first"}) {
 		t.Fatalf("after delete: %q", got)
@@ -128,16 +130,40 @@ func TestNewTabAppendsAndCloseDeletesAfterConfirm(t *testing.T) {
 		t.Fatalf("active = %d", m.active)
 	}
 	// Deleting the last note leaves one empty note.
-	press(m, "ctrl+w", "y")
+	press(m, "ctrl+alt+backspace", "y")
 	m.Flush()
 	if len(m.tabs) != 1 || m.ed().Text() != "" {
 		t.Fatalf("tabs after deleting last: %d %q", len(m.tabs), m.ed().Text())
 	}
 }
 
+// Many terminals send Ctrl+Backspace as ^W, so Ctrl+W must delete the
+// previous word, like it does in shells, and never the note.
+func TestCtrlWDeletesWordNotNote(t *testing.T) {
+	m := newTestModel(t, "")
+	press(m, "hello world", "ctrl+w")
+	if m.modal != modalNone || len(m.tabs) != 1 {
+		t.Fatalf("modal %v tabs %d, want no delete prompt", m.modal, len(m.tabs))
+	}
+	if got := m.ed().Text(); got != "hello " {
+		t.Fatalf("text = %q, want %q", got, "hello ")
+	}
+}
+
+func TestCtrlWDeletesWordInFindQuery(t *testing.T) {
+	m := newTestModel(t, "note")
+	press(m, "ctrl+f", "foo bar", "ctrl+w")
+	if m.search == nil {
+		t.Fatal("find bar closed")
+	}
+	if got := m.search.query.Text(); got != "foo " {
+		t.Fatalf("query = %q, want %q", got, "foo ")
+	}
+}
+
 func TestTypingInConfirmDialogDoesNotEdit(t *testing.T) {
 	m := newTestModel(t, "keep")
-	press(m, "ctrl+w", "zz")
+	press(m, "ctrl+alt+backspace", "zz")
 	if m.ed().Text() != "keep" || m.modal != modalConfirmDelete {
 		t.Fatalf("text %q modal %v", m.ed().Text(), m.modal)
 	}

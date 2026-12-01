@@ -342,7 +342,9 @@ func (m *Model) confirmDialog(title, text, muted, confirm, keys string) string {
 }
 
 var helpKeys = [][2]string{
-	{"Ctrl+T  Ctrl+W", "new / delete note (asks first)"},
+	{"Ctrl+T", "new note"},
+	{"Ctrl+Alt+Backspace", "delete note (asks first)"},
+	{"Ctrl+Backspace  Ctrl+W", "delete previous word"},
 	{"Alt+← →  Ctrl+PgUp/PgDn", "previous / next tab"},
 	{"Alt+1…8  Alt+9", "go to tab 1–8 / last tab"},
 	{"Alt+Shift+← →", "move tab (or Ctrl+Shift+PgUp/PgDn)"},

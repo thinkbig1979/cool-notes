@@ -339,7 +339,7 @@ func plural(n int, one, many string) string {
 func isQueryEditKey(ks string) bool {
 	switch ks {
 	case "ctrl+left", "ctrl+right", "ctrl+shift+left", "ctrl+shift+right",
-		"ctrl+backspace", "alt+backspace", "ctrl+h", "ctrl+delete", "alt+delete",
+		"ctrl+backspace", "alt+backspace", "ctrl+h", "ctrl+w", "ctrl+delete", "alt+delete",
 		"ctrl+z", "ctrl+y", "ctrl+shift+z", "ctrl+e", "alt+b", "alt+f", "alt+d":
 		return true
 	}

@@ -708,7 +708,7 @@ func (e *Editor) HandleKey(msg tea.KeyPressMsg) bool {
 		e.Backspace()
 	case "delete":
 		e.Delete()
-	case "ctrl+backspace", "alt+backspace", "ctrl+h":
+	case "ctrl+backspace", "alt+backspace", "ctrl+h", "ctrl+w":
 		e.DeleteWordBack()
 	case "ctrl+delete", "alt+delete", "alt+d":
 		e.DeleteWordForward()
